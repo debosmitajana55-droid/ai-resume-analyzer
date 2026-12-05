@@ -1,0 +1,17 @@
+Web Developer Intern
+
+We are looking for a Web Developer Intern to join our product team for 6 months.
+
+Responsibilities
+- Build responsive web pages and reusable components using React
+- Develop and integrate REST APIs using Node.js and Express
+- Work with SQL databases (MySQL or PostgreSQL)
+- Use Git and GitHub for version control and code reviews
+- Write clean, tested code and fix bugs
+
+Requirements
+- Good knowledge of HTML, CSS and JavaScript
+- Basic experience with React and Node.js
+- Understanding of SQL and database design
+- Familiarity with TypeScript and Tailwind CSS is a plus
+- Good communication and teamwork skills

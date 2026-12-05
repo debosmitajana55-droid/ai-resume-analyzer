@@ -1,0 +1,41 @@
+RIYA SEN
+B.Tech Computer Science & Engineering (2nd Year)
+Email: riya.sen@example.com | Phone: +91 98765 43210
+LinkedIn: linkedin.com/in/riya-sen-example | GitHub: github.com/riya-sen-example
+
+CAREER OBJECTIVE
+Second-year CSE student who enjoys building web applications. Looking for a web development internship where I can learn and contribute.
+
+EDUCATION
+B.Tech in Computer Science & Engineering, ABC University (2024 - 2028), CGPA: 8.4
+Class XII (CBSE), XYZ Public School, 2024: 88%
+
+TECHNICAL SKILLS
+Languages: C, C++, Python, JavaScript
+Web: HTML, CSS, React, Node.js, Express, Bootstrap
+Database: MySQL, MongoDB
+Tools: Git, GitHub, VS Code, Figma
+
+PROJECTS
+Tripster: Trip Planner Web App (Node.js, Express, MySQL)
+- Designed a 10-table MySQL database normalized to 3NF for planning group trips
+- Built REST APIs with Express and a responsive web design frontend in HTML, CSS and JavaScript
+- Implemented expense splitting that settles balances for groups of 5+ friends
+
+Personal Portfolio Website (HTML, CSS, JavaScript)
+- Developed a responsive portfolio with dark mode, deployed on GitHub Pages
+- Improved page load time by 30% by compressing images
+
+Student Attendance System (Python, Tkinter, SQLite)
+- Created a desktop app used by 60 students in my class to mark attendance
+
+CERTIFICATIONS
+- Responsive Web Design: freeCodeCamp
+- Programming in Python: NPTEL
+
+ACHIEVEMENTS
+- Top 10 team in college hackathon (2025) out of 80 teams
+- Solved 150+ problems on LeetCode
+
+EXTRA-CURRICULAR
+- Member of the college coding club; organised a web development workshop for 40 juniors
