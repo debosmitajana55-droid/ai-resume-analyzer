@@ -10,6 +10,9 @@ It is built **only with Python's standard library and the `tkinter` module**. No
 
 > Python project, B.Tech CSE (2nd year)
 
+### 🔗 Live demo: https://debosmitajana55-droid.github.io/ai-resume-analyzer/
+The web version runs the **same Python files** (`analyzer.py`, `knowledge.py`, `file_reader.py`) inside the browser using Pyodide (Python compiled to WebAssembly). Nothing you paste or upload leaves your computer. The submitted project is the Tkinter desktop app (`app.py`).
+
 ---
 
 ## ✨ Features
@@ -87,6 +90,7 @@ ai-resume-analyzer/
 ├── analyzer.py       # AI engine: NLP, Naive Bayes, TF-IDF, scoring, suggestions
 ├── knowledge.py      # skills + aliases, job roles + training data, word lists
 ├── file_reader.py    # reads .txt, .docx (zip + XML) and .pdf (zlib) files
+├── index.html + web/ # live web version (GitHub Pages + Pyodide)
 ├── samples/
 │   ├── sample_resume.txt
 │   └── sample_job_description.txt

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Analyzer: Live Demo</title>
+  <meta name="description" content="AI Resume Analyzer: ATS score, Naive Bayes role prediction, TF-IDF job match and suggestions. The project's Python code runs in your browser." />
+  <link rel="stylesheet" href="web/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">🤖 AI Resume Analyzer</div>
+    <nav>
+      <button data-tab="analyze" class="active">Analyze</button>
+      <button data-tab="how">How it works</button>
+      <button data-tab="about">About</button>
+    </nav>
+  </header>
+
+  <div class="status" id="status"><span class="spin"></span> Loading Python in your browser (first time takes ~10 seconds)…</div>
+
+  <main>
+    <!-- ======================= ANALYZE ======================= -->
+    <section id="analyze" class="tab">
+      <div class="layout">
+        <!-- inputs -->
+        <div class="panel">
+          <div class="row">
+            <label class="btn ghost">📂 Open resume<input type="file" id="fileIn" accept=".txt,.docx,.pdf" hidden /></label>
+            <button class="ghost" id="sampleBtn">🧪 Load sample</button>
+            <button class="ghost" id="clearBtn">Clear</button>
+          </div>
+          <h3>Resume text</h3>
+          <p class="muted">Open a .txt / .docx / .pdf file or paste a resume below.</p>
+          <textarea id="resume" rows="14" placeholder="Paste a resume here…"></textarea>
+          <div class="row">
+            <h3>Target role</h3>
+            <select id="role"><option>Auto-detect</option></select>
+          </div>
+          <div class="row spread">
+            <h3>Job description <span class="muted">(optional)</span></h3>
+            <button class="ghost small" id="jdBtn">Sample JD</button>
+          </div>
+          <textarea id="jd" rows="6" placeholder="Paste a job description to compare against…"></textarea>
+          <button class="primary" id="analyzeBtn" disabled>🔍 Analyze resume</button>
+          <p class="muted" id="info"></p>
+        </div>
+
+        <!-- results -->
+        <div class="results" id="results">
+          <div class="empty">
+            <div class="big">📄</div>
+            <p>Load a resume and press <b>Analyze resume</b>.</p>
+            <p class="muted">Tip: press <b>Load sample</b> and <b>Sample JD</b> to try it instantly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= HOW IT WORKS ======================= -->
+    <section id="how" class="tab" hidden>
+      <div class="card">
+        <h2>🧠 How the AI works</h2>
+        <div class="pipeline">
+          <div><b>1</b><span>NLP preprocessing</span><small>lower-case → tokenize → remove stop words → stemming</small></div>
+          <div><b>2</b><span>Skill extraction</span><small>78 skills, 10 categories, aliases + implied skills</small></div>
+          <div><b>3</b><span>Naive Bayes</span><small>predicts the best-fit job role (8 roles)</small></div>
+          <div><b>4</b><span>TF-IDF + cosine</span><small>how well the resume matches the job description</small></div>
+          <div><b>5</b><span>Rule checks</span><small>sections, contact, action verbs, numbers, length</small></div>
+          <div><b>6</b><span>Weighted score</span><small>one ATS score out of 100 + suggestions</small></div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Naive Bayes (role prediction)</h3>
+          <p class="formula">P(role | words) ∝ P(role) × Π P(word | role)</p>
+          <ul>
+            <li>Trained on example texts for each role (<code>knowledge.py</code>).</li>
+            <li><b>Laplace smoothing</b>: (count + 1) / (total + vocabulary), so unseen words never give 0.</li>
+            <li>Logs are <b>added</b> instead of multiplying tiny probabilities (avoids underflow).</li>
+            <li><b>Softmax</b> turns the scores into percentages.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>TF-IDF + cosine similarity (job match)</h3>
+          <p class="formula">tf-idf = (count / words) × (log((1+N)/(1+df)) + 1)</p>
+          <p class="formula">cos(A, B) = A·B / (|A| × |B|)</p>
+          <ul>
+            <li>A word matters if it is frequent here but rare in other documents.</li>
+            <li>1 = same words, 0 = nothing in common. Not affected by length.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Score weights</h3>
+          <table>
+            <tr><td>Skills match</td><td>25%</td></tr><tr><td>Keyword match</td><td>25%</td></tr>
+            <tr><td>Sections</td><td>20%</td></tr><tr><td>Impact &amp; wording</td><td>15%</td></tr>
+            <tr><td>Contact details</td><td>10%</td></tr><tr><td>Length</td><td>5%</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Try the role model</h3>
+          <p class="muted">Type a few words and watch the Naive Bayes probabilities change.</p>
+          <input id="nbIn" value="sql dashboards power bi excel reports" />
+          <div id="nbOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ABOUT ======================= -->
+    <section id="about" class="tab" hidden>
+      <div class="card">
+        <h2>About this project</h2>
+        <p><b>AI Resume Analyzer</b> is a Python project by <b>Debosmita Jana</b> (B.Tech CSE, 2nd year). It is a desktop app built
+          with <b>Tkinter</b> using only Python's standard library: the AI (Naive Bayes, TF-IDF, cosine similarity) is written from scratch.</p>
+        <p>This web page runs the <b>same Python files</b> (<code>analyzer.py</code>, <code>knowledge.py</code>, <code>file_reader.py</code>)
+          inside your browser using <b>Pyodide</b> (Python compiled to WebAssembly), so it can be opened from any device.
+          Nothing you paste or upload leaves your computer.</p>
+        <p>Desktop version: download the code from
+          <a href="https://github.com/debosmitajana55-droid/ai-resume-analyzer" target="_blank" rel="noopener">GitHub</a>
+          and run <code>python app.py</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <script src="web/app.js"></script>
+</body>
+</html>
